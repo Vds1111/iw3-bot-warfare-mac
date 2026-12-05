@@ -127,8 +127,10 @@ if mode == "apply":
         if core_original and (names is None or (site_orig and b"bot%d" in fmt)):
             shutil.copy2(img, ORIG)
             print("backed up original image to", ORIG)
+        elif core_patched:
+            print("note: this image was already patched, so there is no original to back up (that's fine, only the names are being updated)")
         else:
-            print("warning: image is not fully original and no backup exists; keep your own copy")
+            print("warning: image is only partly patched and no backup exists; keep your own copy")
     with open(img, "r+b") as f:
         if core_original:
             f.seek(fo(BOTMOVE_VA)); f.write(bm_full)
@@ -149,6 +151,7 @@ if mode == "apply":
     chk = open(img, "rb").read()
     assert chk[fo(BOTMOVE_VA):fo(BOTMOVE_VA) + len(bm_code)] == bm_code
     assert chk[fo(BWSET_VA):fo(BWSET_VA) + BWSET_LEN] == bs
+    print("done: %s is patched and ready to use" % img)
     sys.exit(0)
 
 if mode == "restore":
