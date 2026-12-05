@@ -45,3 +45,31 @@ Open Bot Warfare Menu or go back `G+4`
 Confirm `V`
 
 Scrolling `Using trackpad`
+
+### Changing the bot names
+
+The names are stored inside `COD4MP.image`, so editing a file in the game folder does nothing by itself. You re-patch the image and reinstall it.
+
+1. Put these three files together in one folder, for example `~/Downloads`:
+   - `bw_patch_image.py`
+   - `botnames.txt` (one name per line, up to 15 letters/digits/`_`/`-`, no spaces, up to 40 names)
+   - a copy of the image:
+
+   ```bash
+   cp "$HOME/Library/Application Support/Steam/steamapps/common/Call of Duty 4/Call of Duty 4.app/Contents/Call of Duty 4 Multiplayer.app/Contents/SharedSupport/COD4MP.image" ~/Downloads/COD4MP.image
+   ```
+
+2. Edit `~/Downloads/botnames.txt`, then run:
+
+   ```bash
+   cd ~/Downloads
+   python3 bw_patch_image.py COD4MP.image apply ./bak botnames.txt
+   ```
+
+3. Quit CoD4, then replace the game's image with the patched one (Finder: right-click
+   `Call of Duty 4 Multiplayer.app` → Show Package Contents → Contents → SharedSupport,
+   then drag the new `COD4MP.image` in and choose Replace). The full path is:
+
+   `~/Library/Application Support/Steam/steamapps/common/Call of Duty 4/Call of Duty 4.app/Contents/Call of Duty 4 Multiplayer.app/Contents/SharedSupport/COD4MP.image`
+
+Bots take names from the list in order. If you add more bots than names, the list starts over.
