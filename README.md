@@ -48,6 +48,8 @@ Scrolling `Using trackpad`
 
 ### Changing the bot names
 
+`GET THE botnames.txt FROM /Mods/BotWarfare/ScriptData`
+
 The names are stored inside `COD4MP.image`, so editing a file in the game folder does nothing by itself. You re-patch the image and reinstall it.
 
 1. Put these three files together in one folder, for example `~/Downloads`:
@@ -55,7 +57,6 @@ The names are stored inside `COD4MP.image`, so editing a file in the game folder
    - `botnames.txt` (one name per line, up to 15 letters/digits/`_`/`-`, no spaces, up to 40 names)
    - a copy of the image:
   
-`GET THE botnames.txt FROM /Mods/BotWarfare/ScriptData`
 
    ```bash
    cp "$HOME/Library/Application Support/Steam/steamapps/common/Call of Duty 4/Call of Duty 4.app/Contents/Call of Duty 4 Multiplayer.app/Contents/SharedSupport/COD4MP.image" ~/Downloads/COD4MP.image
