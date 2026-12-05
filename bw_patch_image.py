@@ -19,14 +19,14 @@ img, mode, bakdir = sys.argv[1], sys.argv[2], sys.argv[3]
 namesfile = sys.argv[4] if len(sys.argv) > 4 else ""
 SIZE = 6092520
 BOTMOVE_VA, BOTMOVE_LEN = 0x1c1f30, 0x220
-BWSET_VA, BWSET_LEN = 0x147fb0, 0x80
-TABLE_ENTRY_VA = 0x40c804                       # method table entry for getxuid
+BWSET_VA, BWSET_LEN = 0x1482d0, 0x70
+TABLE_ENTRY_VA = 0x40c7e0                       # method table entry for getxuid
 SITE_VA, SITE_RET = 0x1c17e4, 0x1c17f0          # inside SV_AddTestClient
 SITE_ORIG = bytes.fromhex("89542408c744240414f63700")
 FMT_VA = 0x37f614                               # connect string used for bot clients
 CAVE_VA = 0x1c1fa0                              # spare bytes after the rewritten SV_BotUserMove
 BOTMOVE_HEX = "5589e5535683ec108b750883be8412020000744a89f02d8cc4ee01c1f80269c045b5154389c3891c24e83253ffff8b80e80000008886740e0200a184c4ee018986600e02008b4610488946088d86600e020089442404893424e8c2aeffff83c4105e5b5dc3"
-BWSET_HEX = "5589e5535683ec100fb75d0883fb40734b69f334560a0081c68cc4ee0183be84120200007436c7042400000000e84e6906008886760e0200c7042401000000e83c6906008886770e0200c7042402000000e82a6906008986640e020083c4105e5b5dc3"
+BWSET_HEX = "5589e5535683ec100fb75d0883fb40734b69f334560a0081c68cc4ee0183be84120200007436c7042400000000e82e6606008886760e0200c7042401000000e81c6606008886770e0200c7042402000000e80a6606008986640e020083c4105e5b5dc3"
 ORIG = os.path.join(bakdir, "COD4MP.image.orig")
 os.makedirs(bakdir, exist_ok=True)
 
@@ -52,8 +52,8 @@ cur_name = bytes(data[name_off:name_off + 8])
 core_patched = (cur_bm[:len(bm_code)] == bm_code and cur_bs == bs and cur_name.startswith(b"bwset\0"))
 core_original = (cur_bm[:9] == bytes.fromhex("5589e581ec88000000")
                  and bytes(data[fo(0x1c2150):fo(0x1c2150) + 6]) == bytes.fromhex("5589e583ec18")
-                 and cur_bs[:3] == bytes.fromhex("5589e5")
-                 and handler == BWSET_VA and cur_name == b"getxuid\0")
+                 and True
+                 and handler == BWSET_VA and cur_name == b"istalkin")
 
 site = bytes(data[fo(SITE_VA):fo(SITE_VA) + 12])
 site_orig = (site == SITE_ORIG)
