@@ -3,15 +3,16 @@
 Native macOS port of **Bot Warfare** (`ineedbots/iw3_bot_warfare`) for **Call of Duty 4: Modern Warfare** on Mac **without CoD4x or Wine**.
 
 ## Requirements
-- **64-bit Mac Compatibility Converter (`COD4MPCompat` / Lego Mac Compat)**: Required to run the 32-bit `COD4MP.image` engine binary natively on Apple Silicon / modern 64-bit macOS via Rosetta 2. Set up the converter first before installing this mod.
+- **64-bit Mac Compatibility Converter (Yash Singh's converter / `COD4MPCompat`)**: Required to run the 32-bit `COD4MP.image` engine binary natively on Apple Silicon / modern 64-bit macOS via Rosetta 2. Set up the converter first before installing this mod.
 
 ## Manual Installation (Drag & Drop)
 
-1. **Install the Mod Folder**:
-   Copy `Mods/BotWarfare` into:
-   ```text
-   ~/Library/Application Support/Call of Duty 4/Mods/BotWarfare
-   ```
+1. **Unzip & Install the Mod Folder**:
+   - Double-click **`Mods.zip`** to extract the `Mods` folder.
+   - Copy `Mods/BotWarfare` into:
+     ```text
+     ~/Library/Application Support/Call of Duty 4/Mods/BotWarfare
+     ```
 2. **Replace `COD4MP.image`**:
    - Open Finder and go to:
      ```text
