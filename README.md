@@ -1,6 +1,6 @@
 # IW3 Bot Warfare — Native macOS Port
 
-## BACK UP YOUR COD4MP.image JUST IN CASE!!
+## BACK UP YOUR ORIGINAL COD4MP.image JUST IN CASE!!
 
 Native macOS port of **Bot Warfare** (`ineedbots/iw3_bot_warfare`) for **Call of Duty 4: Modern Warfare** on Mac **without CoD4x or Wine**.
 
