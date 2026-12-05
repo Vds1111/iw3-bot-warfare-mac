@@ -41,5 +41,7 @@ Native macOS port of **Bot Warfare** (`ineedbots/iw3_bot_warfare`) for **Call of
 
 ## Controls
 Open Bot Warfare Menu or go back `G+4`
+
 Confirm `V`
+
 Scrolling `Using trackpad`
