@@ -38,3 +38,8 @@ Native macOS port of **Bot Warfare** (`ineedbots/iw3_bot_warfare`) for **Call of
 1. Launch **Call of Duty 4 Multiplayer** using your 64-bit Mac compatibility converter setup.
 2. Open **Mods** on the main menu, select **BotWarfare**, and click **Launch**.
 3. Start a private/LAN match (or load a custom map via console `map mp_rust`) and open the **Bot Warfare** menu (or use `set bots_skill 0` for mixed skills, `1`–`7` for Easy to Veteran, or `9` for fully randomized bot stats).
+
+## Controls
+Open Bot Warfare Menu or go back `G+4`
+Confirm `V`
+Scrolling `Using trackpad`
