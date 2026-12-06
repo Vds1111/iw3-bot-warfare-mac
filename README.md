@@ -22,12 +22,14 @@ Native macOS port of **Bot Warfare** (`ineedbots/iw3_bot_warfare`) for **Call of
 
 ## Installing Custom Maps & Waypoints
 1. **Place Custom Map Files (`.ff` and `.iwd`)**:
-   Put each custom map's files inside its own folder under `usermaps`:
-   Create usermaps if you haven't already
+   Put each custom map's files inside its own folder under `usermaps`:   
    ```text
    ~/Library/Application Support/Call of Duty 4/usermaps/<mapname>/
    ```
    *(Example: `~/Library/Application Support/Call of Duty 4/usermaps/mp_rust/mp_rust.ff`)*
+ 
+    (Create usermaps folder if you haven't already)
+
 3. **Enable Waypoints for That Map**:
    - All 20 stock CoD4 maps plus `mp_4nuketown`, `mp_4d_office`, and `mp_4hanoi` work out of the box.
    - All **360** `*_wp.csv` waypoint files from Bot Warfare are already bundled inside `z_bw_mac.iwd` (`scriptdata/waypoints/`). To enable waypoints for any additional custom map without hitting CoD4's script memory limit, run:
