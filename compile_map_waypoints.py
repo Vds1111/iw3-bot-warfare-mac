@@ -34,13 +34,45 @@ stock_maps = [
     "mp_overgrown", "mp_pipeline", "mp_shipment", "mp_showdown", "mp_strike", "mp_vacant",
 ]
 
-custom_gsc = f"{tmp_dir}/maps/mp/bots/waypoints/_custom_map.gsc"
-old_txt = open(custom_gsc, errors="ignore").read()
+mw_gsc = f"{tmp_dir}/maps/mp/bots/waypoints/_mac_waypoints.gsc"
+old_txt = open(mw_gsc, errors="ignore").read()
 dtc_start = old_txt.index("doTheCheck_()")
-dtc_end = old_txt.index("}", dtc_start) + 1
-dtc_block = old_txt[dtc_start:dtc_end]
+dtc_block = old_txt[dtc_start : old_txt.index("}", dtc_start) + 1]
 
-lines = ["main( mapname )", "{", "\tm = tolower( mapname );"]
+out = [
+    "main( mapname )",
+    "{",
+    "\tm = tolower( mapname );",
+    "\ta = get_wps( m );",
+    "\tif ( isdefined( a ) && a.size > 0 )",
+    "\t\tlevel.waypoints = a;",
+    "}",
+    "",
+    "w( x, y, z, wtype, chs, ang )",
+    "{",
+    "\ts = spawnstruct();",
+    "\ts.origin = ( x, y, z );",
+    "\ts.type = wtype;",
+    "\ts.children = [];",
+    "\tif ( chs != \"\" )",
+    "\t{",
+    "\t\tt = strTok( chs, \" \" );",
+    "\t\tfor ( i = 0; i < t.size; i++ )",
+    "\t\t\ts.children[ i ] = int( t[ i ] );",
+    "\t}",
+    "\tif ( isdefined( ang ) )",
+    "\t\ts.angles = ang;",
+    "\treturn s;",
+    "}",
+    "",
+    dtc_block,
+    "",
+    "get_wps( m )",
+    "{",
+    "\tswitch ( m )",
+    "\t{"
+]
+
 fns = []
 compiled_custom = []
 
@@ -51,33 +83,27 @@ for m in sorted(set(stock_maps + targets)):
         continue
     raw = [l.strip() for l in open(os.path.join(wp_dir, avail[base]), errors="ignore") if l.strip()]
     cnt = int(raw[0])
-    lines.append(f'\tif ( m == "{m}" ) level.waypoints = wp_{m}();')
-    fn = [f"\nwp_{m}()", "{", "\twps = [];"]
-    for idx, row in enumerate(raw[1:cnt+1]):
+    rows = []
+    for row in raw[1:cnt+1]:
         toks = [t.strip() for t in row.split(",")]
         org = toks[0].split()
         if len(org) < 3:
             continue
-        fn.append(f"\twps[{idx}] = spawnstruct();")
-        fn.append(f"\twps[{idx}].origin = ({org[0]},{org[1]},{org[2]});")
         wtype = toks[2] if len(toks) > 2 and toks[2] else "stand"
-        fn.append(f'\twps[{idx}].type = "{wtype}";')
-        fn.append(f"\twps[{idx}].children = [];")
-        if len(toks) > 1 and toks[1]:
-            for ci, ch in enumerate(toks[1].split()):
-                fn.append(f"\twps[{idx}].children[{ci}] = {ch};")
-        if len(toks) > 3 and toks[3]:
-            ang = toks[3].split()
-            if len(ang) >= 3:
-                fn.append(f"\twps[{idx}].angles = ({ang[0]},{ang[1]},{ang[2]});")
-    fn.append("\treturn wps;\n}")
-    fns.extend(fn)
+        chs = " ".join(toks[1].split()) if len(toks) > 1 and toks[1] else ""
+        ang = toks[3].split() if len(toks) > 3 and toks[3] else []
+        if len(ang) >= 3:
+            rows.append(f'a[a.size]=w({org[0]},{org[1]},{org[2]},"{wtype}","{chs}",({ang[0]},{ang[1]},{ang[2]}));')
+        else:
+            rows.append(f'a[a.size]=w({org[0]},{org[1]},{org[2]},"{wtype}","{chs}");')
+    out.append(f'\t\tcase "{m}": return wp_{m}();')
+    fns.append(f"wp_{m}(){{a=[];" + "".join(rows) + "return a;}")
     if m not in stock_maps:
         compiled_custom.append(m)
 
-lines.append("}\n")
-open(custom_gsc, "w").write("\n".join(lines) + dtc_block + "\n" + "\n".join(fns) + "\n")
+out += ["\t}", "\treturn undefined;", "}", ""] + fns
+open(mw_gsc, "w").write("\n".join(out) + "\n")
 os.remove(iwd_path)
 os.system(f'cd "{tmp_dir}" && zip -r -X -q "{iwd_path}" maps scripts scriptdata -x "*.DS_Store"')
 shutil.rmtree(tmp_dir)
-print("Compiled stock maps + active custom maps (safe memory limit):", compiled_custom)
+print("Compiled stock maps + active custom maps:", compiled_custom)
