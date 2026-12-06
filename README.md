@@ -20,16 +20,28 @@ Native macOS port of **Bot Warfare** (`ineedbots/iw3_bot_warfare`) for **Call of
      ```
    - Back up your existing `COD4MP.image`, then drag the patched `COD4MP.image` from this release into `SharedSupport/` to replace it.
 
-## Installing Custom Maps (Automatic 360-Map Waypoints)
-- **All 20 stock CoD4 maps + all 360 custom map waypoint networks** are pre-indexed inside `z_bw_mac.iwd` (`mp/waypoints/`) and load **automatically at runtime** with zero setup or compilation required.
-- To install custom maps, create the `usermaps` folder if it doesn't exist yet and place each custom map's `.ff` and `.iwd` files inside its own subfolder:
-  ```text
-  ~/Library/Application Support/Call of Duty 4/usermaps/<mapname>/
-  ```
-  *(Example: `~/Library/Application Support/Call of Duty 4/usermaps/mp_fav/mp_fav.ff`)*
-- Load custom maps in-game via console (`~`):
-
-   ```map mp_yourmap```
+## Installing Custom Maps & Activating Waypoints
+1. **Place Custom Map Files (`.ff` and `.iwd`)**:
+   Create the `usermaps` folder if it does not exist yet, then place each custom map's files inside its own subfolder:
+   ```text
+   ~/Library/Application Support/Call of Duty 4/usermaps/<mapname>/
+   ```
+   *(Example: `~/Library/Application Support/Call of Duty 4/usermaps/mp_fav/mp_fav.ff`)*
+2. **Compile Waypoints for Your Custom Maps (Up to 6 at a Time)**:
+   - All **20 stock CoD4 maps** plus `mp_4nuketown`, `mp_4d_office`, and `mp_4hanoi` work immediately out of the box.
+   - All **360** `*_wp.csv` waypoint files from Bot Warfare are bundled inside `z_bw_mac.iwd` (`scriptdata/waypoints/`). Because CoD4's 32-bit script VM has a strict memory ceiling (compiling more than ~6–8 extra maps at once will freeze the game on load), run `compile_map_waypoints.py` with the **up to 6 custom maps** you want active alongside the stock maps:
+     ```bash
+     python3 compile_map_waypoints.py mp_fav mp_highrise mp_skidrow
+     ```
+   - To see all 360 available map names inside `z_bw_mac.iwd`:
+     ```bash
+     python3 -c 'import os, zipfile; z=zipfile.ZipFile(os.path.expanduser("~/Library/Application Support/Call of Duty 4/Mods/BotWarfare/z_bw_mac.iwd")); print("\n".join(sorted(n.split("/")[-1][:-7] for n in z.namelist() if n.endswith("_wp.csv"))))'
+     ```
+3. **Load Custom Maps In-Game**:
+   Open the console (`~`) and run:
+   ```text
+   map mp_fav
+   ```
 
 ## How to Play
 1. Launch **Call of Duty 4 Multiplayer** using your 64-bit Mac compatibility converter setup.
