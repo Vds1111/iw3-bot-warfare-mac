@@ -59,3 +59,11 @@ Then copy the updated `COD4MP.image` back into `SharedSupport/`.
    - `set bots_manage_fill 1-12` — Auto-fill lobby to 1-12 players (you + 11 bots)
    - `set bots_skill 0` — Mixed bot difficulties (`1`–`7` for Easy to Veteran, `9` for fully randomized stats)
    - `set bots_main_debug 1` — Toggle 3D waypoint debug overlay (`0` to hide)
+ 
+   ## To open up Bot Warfare, here are the controls
+   
+     Open the menu or go back: `G+4`
+
+     Confirm: `V`
+
+     Scroll left or right: `Use your trackpad`
