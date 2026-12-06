@@ -28,8 +28,7 @@ Native macOS port of **Bot Warfare** (`ineedbots/iw3_bot_warfare`) for **Call of
   ```
   *(Example: `~/Library/Application Support/Call of Duty 4/usermaps/mp_fav/mp_fav.ff`)*
 - Load custom maps in-game via console (`~`):
-  ```text
-map mp_yourmap  ```
+  ```map mp_yourmap  ```
 
 ## How to Play
 1. Launch **Call of Duty 4 Multiplayer** using your 64-bit Mac compatibility converter setup.
