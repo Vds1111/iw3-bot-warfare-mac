@@ -55,6 +55,7 @@ Then copy the updated `COD4MP.image` back into `SharedSupport/`.
 1. Launch **Call of Duty 4 Multiplayer** using your 64-bit Mac compatibility converter setup.
 2. Open **Mods** on the main menu, select **BotWarfare**, and click **Launch**.
 3. Start a private/LAN match and press **Frag + Smoke** (or **Middle Mouse + 4**) to open the **Bot Warfare** menu, or configure via console (`~`):
-   - `set bots_manage_fill 12` — Auto-fill lobby to 12 players (you + 11 bots)
+   - `set bots_manage_add 1-12` - Adds 1 to 12 bots
+   - `set bots_manage_fill 1-12` — Auto-fill lobby to 1-12 players (you + 11 bots)
    - `set bots_skill 0` — Mixed bot difficulties (`1`–`7` for Easy to Veteran, `9` for fully randomized stats)
    - `set bots_main_debug 1` — Toggle 3D waypoint debug overlay (`0` to hide)
