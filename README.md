@@ -66,4 +66,4 @@ Then copy the updated `COD4MP.image` back into `SharedSupport/`.
 
      Confirm: `V`
 
-     Scroll left or right: `Use your trackpad`
+     Scroll left or right and up and down: `Use your trackpad`
